@@ -1,0 +1,88 @@
+name: Publish to PyPI
+
+# This workflow is intentionally manual / release-driven.
+#
+# It uses PyPI "trusted publishing" (OIDC), so no API token and no credentials
+# are stored in this repository. The `pypi` GitHub Environment must be
+# configured with the matching trusted publisher on the PyPI project page
+# before an upload can succeed.
+#
+# Nothing is uploaded on a manual dispatch unless `dry_run` is explicitly set
+# to `false`. A published GitHub release triggers the upload, which is still
+# gated by the `pypi` environment (required reviewers).
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Build and verify only (true) or upload to PyPI (false)"
+        type: boolean
+        required: false
+        default: true
+      repository_url:
+        description: "Target repository (leave empty for production PyPI)"
+        type: string
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build distributions
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10
+        with:
+          enable-cache: true
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Build wheel and source distribution
+        run: uv build
+
+      - name: Show built artifacts
+        run: ls -l dist/
+
+      - name: Upload distributions as workflow artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: dist
+          path: dist/
+          retention-days: 7
+          if-no-files-found: error
+
+  publish:
+    name: Publish
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/agentrtx
+    permissions:
+      # Required for PyPI trusted publishing (OIDC).
+      id-token: write
+    steps:
+      - name: Download distributions
+        uses: actions/download-artifact@v8
+        with:
+          name: dist
+          path: dist/
+
+      - name: Publish to PyPI
+        if: github.event_name == 'release' || inputs.dry_run == false
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          repository-url: ${{ inputs.repository_url }}
+          packages-dir: dist/
+          skip-existing: true
+          print-hash: true

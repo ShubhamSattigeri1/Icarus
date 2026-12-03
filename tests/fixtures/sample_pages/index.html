@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Page - AgentRTX</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+        .card { border: 1px solid #ddd; border-radius: 8px; padding: 1.5rem; margin: 1rem 0; }
+        button { background: #667eea; color: white; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #5568d3; }
+        input, textarea, select { width: 100%; padding: 0.5rem; margin: 0.5rem 0; border: 1px solid #ccc; border-radius: 4px; }
+        a { color: #667eea; }
+    </style>
+</head>
+<body>
+    <h1>AgentRTX Test Page</h1>
+    <p>This is a test page for AgentRTX reconnaissance.</p>
+    
+    <nav>
+        <h2>Navigation</h2>
+        <ul>
+            <li><a href="/page1.html">Page 1</a></li>
+            <li><a href="/page2.html">Page 2</a></li>
+            <li><a href="/page3.html">Page 3</a></li>
+            <li><a href="https://example.com">External Link</a></li>
+        </ul>
+    </nav>
+    
+    <div class="card">
+        <h2>Buttons</h2>
+        <button id="btn-primary" type="button">Primary Button</button>
+        <button id="btn-secondary" class="secondary" type="button">Secondary Button</button>
+        <input type="button" value="Input Button" id="input-btn">
+        <input type="submit" value="Submit Button" id="submit-btn">
+    </div>
+    
+    <div class="card">
+        <h2>Form</h2>
+        <form id="test-form" action="/submit" method="POST">
+            <div>
+                <label for="name">Name:</label>
+                <input type="text" id="name" name="name" required placeholder="Enter your name">
+            </div>
+            <div>
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required placeholder="Enter your email">
+            </div>
+            <div>
+                <label for="message">Message:</label>
+                <textarea id="message" name="message" rows="4" placeholder="Your message"></textarea>
+            </div>
+            <div>
+                <label for="category">Category:</label>
+                <select id="category" name="category">
+                    <option value="">Select...</option>
+                    <option value="bug">Bug Report</option>
+                    <option value="feature">Feature Request</option>
+                    <option value="question">Question</option>
+                </select>
+            </div>
+            <div>
+                <label>
+                    <input type="checkbox" name="newsletter" value="1"> Subscribe to newsletter
+                </label>
+            </div>
+            <div>
+                <label>
+                    <input type="radio" name="priority" value="low"> Low
+                </label>
+                <label>
+                    <input type="radio" name="priority" value="high"> High
+                </label>
+            </div>
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+    
+    <div class="card">
+        <h2>Links</h2>
+        <p>
+            <a href="/page1.html" id="link-page1">Go to Page 1</a><br>
+            <a href="/page2.html" class="nav-link" id="link-page2">Go to Page 2</a><br>
+            <a href="#section1" id="link-anchor">Anchor Link</a><br>
+            <a href="javascript:void(0)" id="link-js">JavaScript Link</a><br>
+            <a href="mailto:test@example.com" id="link-mail">Email Link</a>
+        </p>
+    </div>
+    
+    <div class="card">
+        <h2 id="section1">Section 1</h2>
+        <h3>Subsection 1.1</h3>
+        <h3>Subsection 1.2</h3>
+    </div>
+    
+    <script>
+        // Generate some console errors for testing
+        console.log("Page loaded successfully");
+        console.warn("This is a warning message");
+        console.error("This is a test error for AgentRTX");
+        
+        // Button click handlers
+        document.getElementById('btn-primary').addEventListener('click', () => {
+            alert('Primary button clicked!');
+        });
+        
+        document.getElementById('btn-secondary').addEventListener('click', () => {
+            console.log('Secondary button clicked');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>User Dashboard</h2>
+    <p>Welcome to your dashboard! This page simulates a protected area.</p>
+    
+    <div class="grid">
+        <div class="card">
+            <h3>Account Overview</h3>
+            <p>Your account is active and in good standing.</p>
+        </div>
+        <div class="card">
+            <h3>Recent Activity</h3>
+            <ul>
+                <li>Logged in today</li>
+                <li>Viewed search results</li>
+                <li>Updated profile</li>
+            </ul>
+        </div>
+        <div class="card">
+            <h3>Quick Actions</h3>
+            <a href="/profile" class="btn">Edit Profile</a>
+            <a href="/settings" class="btn btn-secondary" style="margin-left: 10px;">Settings</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

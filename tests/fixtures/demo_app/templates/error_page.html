@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>Error Page</h2>
+    <p>This page intentionally triggers JavaScript errors and failed requests for testing.</p>
+    
+    <div class="card" style="margin-top: 20px;">
+        <h3>JavaScript Errors</h3>
+        <button id="trigger-error" class="btn btn-danger">Trigger JS Error</button>
+        <button id="trigger-warning" class="btn btn-secondary" style="margin-left: 10px;">Trigger Warning</button>
+        <button id="trigger-console" class="btn" style="margin-left: 10px;">Log to Console</button>
+    </div>
+    
+    <div class="card" style="margin-top: 20px;">
+        <h3>Failed Network Requests</h3>
+        <button id="fetch-error" class="btn btn-danger">Fetch 404 Endpoint</button>
+        <button id="fetch-500" class="btn btn-secondary" style="margin-left: 10px;">Fetch 500 Endpoint</button>
+        <button id="fetch-timeout" class="btn" style="margin-left: 10px;">Fetch Slow Endpoint</button>
+    </div>
+    
+    <div class="card" style="margin-top: 20px;">
+        <h3>Form Validation Errors</h3>
+        <form id="validation-form">
+            <div class="form-group">
+                <label for="email-field">Email (required, must be valid)</label>
+                <input type="email" id="email-field" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="age-field">Age (required, must be 18+)</label>
+                <input type="number" id="age-field" name="age" required min="18" max="120">
+            </div>
+            <button type="submit" class="btn">Submit (will validate)</button>
+        </form>
+    </div>
+</div>
+
+{% block scripts %}
+<script>
+    // Trigger JavaScript error
+    document.getElementById('trigger-error').addEventListener('click', () => {
+        throw new Error('Intentional test error for AgentRTX');
+    });
+    
+    // Trigger warning
+    document.getElementById('trigger-warning').addEventListener('click', () => {
+        console.warn('Intentional test warning for AgentRTX');
+    });
+    
+    // Log to console
+    document.getElementById('trigger-console').addEventListener('click', () => {
+        console.log('Intentional test log for AgentRTX');
+        console.info('Info message');
+        console.debug('Debug message');
+    });
+    
+    // Fetch 404
+    document.getElementById('fetch-error').addEventListener('click', async () => {
+        try {
+            await fetch('/api/nonexistent');
+        } catch (e) {
+            console.error('Fetch error caught:', e);
+        }
+    });
+    
+    // Fetch 500
+    document.getElementById('fetch-500').addEventListener('click', async () => {
+        try {
+            const response = await fetch('/api/error');
+            console.log('Response status:', response.status);
+        } catch (e) {
+            console.error('Fetch 500 error caught:', e);
+        }
+    });
+    
+    // Fetch timeout simulation
+    document.getElementById('fetch-timeout').addEventListener('click', async () => {
+        try {
+            const controller = new AbortController();
+            const timeout = setTimeout(() => controller.abort(), 100);
+            await fetch('/api/data', { signal: controller.signal });
+        } catch (e) {
+            console.error('Fetch timeout error caught:', e);
+        }
+    });
+    
+    // Form validation
+    document.getElementById('validation-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = document.getElementById('email-field').value;
+        const age = document.getElementById('age-field').value;
+        
+        if (!email.includes('@')) {
+            console.error('Validation error: Invalid email format');
+        }
+        if (age < 18) {
+            console.error('Validation error: Age must be 18 or older');
+        }
+        
+        console.log('Form submitted with:', { email, age });
+    });
+</script>
+{% endblock %}
+{% endblock %}

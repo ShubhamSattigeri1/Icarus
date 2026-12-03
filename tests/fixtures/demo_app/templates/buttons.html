@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>Interactive Buttons & Elements</h2>
+    <p>Various button types and interactive elements for testing.</p>
+    
+    <div class="card" style="margin-top: 20px;">
+        <h3>Standard Buttons</h3>
+        <button id="btn-primary" class="btn">Primary Button</button>
+        <button id="btn-secondary" class="btn btn-secondary" style="margin-left: 10px;">Secondary Button</button>
+        <button id="btn-success" class="btn btn-success" style="margin-left: 10px;">Success Button</button>
+        <button id="btn-danger" class="btn btn-danger" style="margin-left: 10px;">Danger Button</button>
+    </div>
+    
+    <div class="card" style="margin-top: 20px;">
+        <h3>Input Buttons</h3>
+        <input type="button" id="input-btn" value="Input Button" class="btn">
+        <input type="submit" id="submit-btn" value="Submit Button" class="btn" style="margin-left: 10px;">
+        <input type="reset" id="reset-btn" value="Reset Button" class="btn btn-secondary" style="margin-left: 10px;">
+    </div>
+    
+    <div class="card" style="margin-top: 20px;">
+        <h3>Links as Buttons</h3>
+        <a href="/search" class="btn">Link Styled as Button</a>
+        <a href="#section1" class="btn btn-secondary" style="margin-left: 10px;">Anchor Link</a>
+    </div>
+    
+    <div class="card" style="margin-top: 20px;">
+        <h3>Form with Buttons</h3>
+        <form id="button-form">
+            <div class="form-group">
+                <label for="test-input">Test Input</label>
+                <input type="text" id="test-input" name="test_input" placeholder="Type something...">
+            </div>
+            <button type="submit" class="btn">Submit Form</button>
+            <button type="reset" class="btn btn-secondary" style="margin-left: 10px;">Reset</button>
+        </form>
+    </div>
+    
+    <div class="card" style="margin-top: 20px;">
+        <h3>Checkboxes & Radio Buttons</h3>
+        <div class="form-group checkbox-group">
+            <input type="checkbox" id="option1" name="options" value="1" checked>
+            <label for="option1">Option 1 (checked)</label>
+        </div>
+        <div class="form-group checkbox-group">
+            <input type="checkbox" id="option2" name="options" value="2">
+            <label for="option2">Option 2</label>
+        </div>
+        <div class="form-group checkbox-group">
+            <input type="checkbox" id="option3" name="options" value="3">
+            <label for="option3">Option 3</label>
+        </div>
+        <hr style="margin: 20px 0;">
+        <div class="form-group checkbox-group">
+            <input type="radio" id="radio1" name="choice" value="a" checked>
+            <label for="radio1">Choice A</label>
+        </div>
+        <div class="form-group checkbox-group">
+            <input type="radio" id="radio2" name="choice" value="b">
+            <label for="radio2">Choice B</label>
+        </div>
+        <div class="form-group checkbox-group">
+            <input type="radio" id="radio3" name="choice" value="c">
+            <label for="radio3">Choice C</label>
+        </div>
+    </div>
+    
+    <div class="card" style="margin-top: 20px;">
+        <h3>Select Dropdown</h3>
+        <div class="form-group">
+            <label for="dropdown">Choose an option:</label>
+            <select id="dropdown" name="dropdown">
+                <option value="">Select...</option>
+                <option value="opt1">Option 1</option>
+                <option value="opt2">Option 2</option>
+                <option value="opt3">Option 3</option>
+            </select>
+        </div>
+    </div>
+</div>
+
+{% block scripts %}
+<script>
+    // Button click handlers
+    document.querySelectorAll('button, input[type="button"], input[type="submit"]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            console.log('Button clicked:', e.target.id || e.target.value || e.target.textContent);
+        });
+    });
+    
+    // Form submit
+    document.getElementById('button-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('test-input').value;
+        console.log('Form submitted with:', input);
+    });
+    
+    // Checkbox/radio changes
+    document.querySelectorAll('input[type="checkbox"], input[type="radio"]').forEach(input => {
+        input.addEventListener('change', (e) => {
+            console.log('Input changed:', e.target.id, 'checked:', e.target.checked);
+        });
+    });
+    
+    // Select change
+    document.getElementById('dropdown').addEventListener('change', (e) => {
+        console.log('Dropdown changed:', e.target.value);
+    });
+</script>
+{% endblock %}
+{% endblock %}

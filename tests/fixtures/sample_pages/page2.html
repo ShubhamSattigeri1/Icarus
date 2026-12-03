@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page 2 - AgentRTX Test</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+        .card { border: 1px solid #ddd; border-radius: 8px; padding: 1.5rem; margin: 1rem 0; }
+    </style>
+</head>
+<body>
+    <h1>Page 2</h1>
+    <p>This is the second linked page with more content.</p>
+    
+    <nav>
+        <a href="/index.html">← Back to Home</a> | 
+        <a href="/page1.html">Page 1</a> | 
+        <a href="/page3.html">Page 3 →</a>
+    </nav>
+    
+    <div class="card">
+        <h2>Search Form</h2>
+        <form action="/search" method="GET">
+            <label for="query">Search:</label>
+            <input type="search" id="query" name="q" placeholder="Search...">
+            <button type="submit">Search</button>
+        </form>
+    </div>
+    
+    <div class="card">
+        <h2>Content</h2>
+        <h3>Section A</h3>
+        <p>Some content in section A.</p>
+        <h3>Section B</h3>
+        <p>Some content in section B.</p>
+        <h4>Subsection B.1</h4>
+        <p>More details here.</p>
+    </div>
+    
+    <script>
+        console.log("Page 2 loaded");
+        console.warn("Warning from page 2");
+    </script>
+</body>
+</html>

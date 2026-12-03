@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>Settings</h2>
+    <p>Manage your account settings.</p>
+    
+    <div class="grid">
+        <div class="card">
+            <h3>Account Settings</h3>
+            <form method="POST" action="/settings/account">
+                <div class="form-group">
+                    <label for="email_notifications">Email Notifications</label>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="email_notifications" name="email_notifications" checked>
+                        <label for="email_notifications">Receive email updates</label>
+                    </div>
+                </div>
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="push_notifications" name="push_notifications">
+                    <label for="push_notifications">Push notifications</label>
+                </div>
+                <button type="submit" class="btn">Save</button>
+            </form>
+        </div>
+        <div class="card">
+            <h3>Privacy Settings</h3>
+            <form method="POST" action="/settings/privacy">
+                <div class="form-group">
+                    <label for="visibility">Profile Visibility</label>
+                    <select id="visibility" name="visibility">
+                        <option value="public">Public</option>
+                        <option value="friends" selected>Friends Only</option>
+                        <option value="private">Private</option>
+                    </select>
+                </div>
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="analytics" name="analytics" checked>
+                    <label for="analytics">Allow analytics tracking</label>
+                </div>
+                <button type="submit" class="btn">Save</button>
+            </form>
+        </div>
+        <div class="card">
+            <h3>Danger Zone</h3>
+            <p style="color: #dc3545;">Irreversible actions</p>
+            <button type="button" class="btn btn-danger">Delete Account</button>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>Search</h2>
+    <p>Test search functionality with form submission and results.</p>
+    
+    <form method="POST" action="/search" style="margin-bottom: 30px;">
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <div class="form-group" style="flex: 1; min-width: 200px; margin-bottom: 0;">
+                <label for="query">Search Query</label>
+                <input type="search" id="query" name="query" placeholder="Enter search terms..." value="{{ query or '' }}" required>
+            </div>
+            <div class="form-group" style="margin-bottom: 0; align-self: flex-end;">
+                <label for="category">Category</label>
+                <select id="category" name="category">
+                    <option value="all" {% if category == 'all' %}selected{% endif %}>All Categories</option>
+                    <option value="articles" {% if category == 'articles' %}selected{% endif %}>Articles</option>
+                    <option value="products" {% if category == 'products' %}selected{% endif %}>Products</option>
+                    <option value="users" {% if category == 'users' %}selected{% endif %}>Users</option>
+                </select>
+            </div>
+            <button type="submit" class="btn" style="height: fit-content;">Search</button>
+        </div>
+    </form>
+    
+    {% if results %}
+    <div class="results">
+        <h3>Results for "{{ query }}" ({{ results|length }} found)</h3>
+        {% for result in results %}
+        <div class="result-item">
+            <a href="{{ result.url }}">{{ result.title }}</a>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

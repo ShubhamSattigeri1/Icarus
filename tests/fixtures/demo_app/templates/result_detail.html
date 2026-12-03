@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h2>Result Detail #{{ item_id }}</h2>
+    <p>This is a detail page for search result #{{ item_id }}.</p>
+    
+    <div class="card" style="margin-top: 20px;">
+        <h3>Details</h3>
+        <ul>
+            <li><strong>ID:</strong> {{ item_id }}</li>
+            <li><strong>Title:</strong> Result {{ item_id }} Detail Page</li>
+            <li><strong>Category:</strong> Demo Content</li>
+            <li><strong>Status:</strong> Active</li>
+        </ul>
+    </div>
+    
+    <div style="margin-top: 20px;">
+        <a href="/search" class="btn">Back to Search</a>
+        <a href="/result/{{ item_id + 1 }}" class="btn btn-secondary" style="margin-left: 10px;">Next Result</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h1>Welcome to AgentRTX Demo App</h1>
+    <p>This application is designed for testing AgentRTX reconnaissance capabilities.</p>
+    <p>It includes multiple internal routes, forms, interactive elements, and error states.</p>
+</div>
+
+<div class="grid">
+    <div class="card">
+        <h2>Authentication</h2>
+        <p>Test login and registration forms with validation.</p>
+        <a href="/login" class="btn">Login</a>
+        <a href="/register" class="btn btn-secondary" style="margin-left: 10px;">Register</a>
+    </div>
+    <div class="card">
+        <h2>Search</h2>
+        <p>Test search functionality with results.</p>
+        <a href="/search" class="btn">Search</a>
+    </div>
+    <div class="card">
+        <h2>Interactive Elements</h2>
+        <p>Test various button types and interactions.</p>
+        <a href="/buttons" class="btn">View Buttons</a>
+    </div>
+    <div class="card">
+        <h2>Error States</h2>
+        <p>Test JavaScript errors and failed requests.</p>
+        <a href="/error-page" class="btn btn-danger">Trigger Errors</a>
+    </div>
+    <div class="card">
+        <h2>Profile & Settings</h2>
+        <p>Test profile update and settings forms.</p>
+        <a href="/profile" class="btn">Profile</a>
+        <a href="/settings" class="btn btn-secondary" style="margin-left: 10px;">Settings</a>
+    </div>
+    <div class="card">
+        <h2>API Endpoints</h2>
+        <p>Test API responses and error handling.</p>
+        <a href="/api/data" class="btn">API Data</a>
+        <a href="/api/error" class="btn btn-danger" style="margin-left: 10px;">API Error</a>
+    </div>
+</div>
+{% endblock %}
