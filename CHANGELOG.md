@@ -79,5 +79,5 @@ First public release of AgentRTX.
 Pre-1.0 releases followed `0.MINOR.PATCH`. From 1.0.0 onward the rules above
 apply.
 
-[Unreleased]: https://github.com/icarus/agentrtx/compare/v1.0.0...HEAD
-[1.0.0]: https://github.com/icarus/agentrtx/releases/tag/v1.0.0
+[Unreleased]: https://github.com/ShubhamSattigeri1/Icarus/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/ShubhamSattigeri1/Icarus/releases/tag/v1.0.0

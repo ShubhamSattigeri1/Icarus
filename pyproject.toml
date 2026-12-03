@@ -60,10 +60,10 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/icarus/agentrtx"
-Repository = "https://github.com/icarus/agentrtx"
-Issues = "https://github.com/icarus/agentrtx/issues"
-Changelog = "https://github.com/icarus/agentrtx/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/ShubhamSattigeri1/Icarus"
+Repository = "https://github.com/ShubhamSattigeri1/Icarus"
+Issues = "https://github.com/ShubhamSattigeri1/Icarus/issues"
+Changelog = "https://github.com/ShubhamSattigeri1/Icarus/blob/main/CHANGELOG.md"
 
 [build-system]
 requires = ["hatchling>=1.27"]

@@ -1,6 +1,6 @@
 # AgentRTX
 
-[![CI](https://github.com/icarus/agentrtx/actions/workflows/ci.yml/badge.svg)](https://github.com/icarus/agentrtx/actions/workflows/ci.yml)
+[![CI](https://github.com/ShubhamSattigeri1/Icarus/actions/workflows/ci.yml/badge.svg)](https://github.com/ShubhamSattigeri1/Icarus/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/agentrtx.svg)](https://pypi.org/project/agentrtx/)
 [![Python](https://img.shields.io/pypi/pyversions/agentrtx.svg)](https://pypi.org/project/agentrtx/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -37,7 +37,7 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 uvx agentrtx --help
 
 # Or install from source
-git clone https://github.com/icarus/agentrtx
+git clone https://github.com/ShubhamSattigeri1/Icarus
 cd agentrtx
 uv sync --dev
 uv run playwright install chromium
