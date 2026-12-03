@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 """Script to install Playwright browsers."""
 
 import logging
